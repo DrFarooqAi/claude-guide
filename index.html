@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude: Complete Guide to Setup and Features — Dr Farooq</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+  :root {
+    --purple: #7c3aed;
+    --purple-dark: #5b21b6;
+    --blue: #3b82f6;
+    --teal: #14b8a6;
+    --cyan: #06b6d4;
+    --pink: #ec4899;
+    --orange: #f97316;
+    --yellow: #eab308;
+    --green: #22c55e;
+    --red: #ef4444;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--slate-100);
+    color: var(--slate-800);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .book {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+  }
+
+  /* ========== COVER PAGE ========== */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 20%, #4c1d95 40%, #5b21b6 55%, #2563eb 75%, #0891b2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(139,92,246,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(6,182,212,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(236,72,153,0.15) 0%, transparent 50%);
+    animation: coverGlow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes coverGlow {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(3deg) scale(1.05); }
+  }
+
+  .cover * { position: relative; z-index: 1; }
+
+  .cover-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 30px rgba(139,92,246,0.5));
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .cover h1 span {
+    background: linear-gradient(90deg, #c4b5fd, #67e8f9, #f0abfc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover .subtitle {
+    font-size: 1.4rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  .cover .author-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 12px 30px;
+    color: white;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  .cover .author-badge .dot {
+    width: 10px;
+    height: 10px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--teal);
+  }
+
+  .cover .date {
+    margin-top: 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ========== SECTION STYLES ========== */
+  .section {
+    padding: 60px 50px;
+  }
+
+  .section-alt {
+    background: var(--slate-50);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+
+  .section-number {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple);
+    background: linear-gradient(135deg, #ede9fe, #e0e7ff);
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--slate-900);
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ========== TABLE OF CONTENTS ========== */
+  .toc {
+    background: linear-gradient(180deg, #faf5ff 0%, white 100%);
+    padding: 60px 50px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--slate-700);
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .toc-item:hover {
+    background: white;
+    border-color: var(--slate-200);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transform: translateY(-1px);
+  }
+
+  .toc-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ========== OVERVIEW ========== */
+  .overview-box {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    border-radius: 20px;
+    padding: 40px 45px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-box::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .overview-box p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  .overview-box .highlight {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* ========== COMPONENT CARDS ========== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .component-card {
+    border-radius: 16px;
+    padding: 30px 25px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .component-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .card-num {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 3rem;
+    font-weight: 900;
+    opacity: 0.08;
+    color: var(--slate-900);
+  }
+
+  .component-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--slate-900);
+  }
+
+  .component-card p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  .card-1 { background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1px solid #e9d5ff; }
+  .card-2 { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; }
+  .card-3 { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; }
+  .card-4 { background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fed7aa; }
+  .card-5 { background: linear-gradient(135deg, #fdf2f8, #fce7f3); border: 1px solid #fbcfe8; }
+  .card-6 { background: linear-gradient(135deg, #ecfeff, #cffafe); border: 1px solid #a5f3fc; }
+
+  /* ========== SETUP SECTION ========== */
+  .setup-block {
+    margin-bottom: 35px;
+  }
+
+  .setup-block-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--slate-200);
+  }
+
+  .setup-block-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+  }
+
+  .setup-block-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .step-list li:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-text {
+    font-size: 1rem;
+    color: var(--slate-700);
+  }
+
+  .step-text code {
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  /* ========== TIP BOX ========== */
+  .tip-box {
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin: 25px 0;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .tip-box-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-top: -2px;
+  }
+
+  .tip-box h4 {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  .tip-box p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .tip-purple {
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    border-left: 4px solid var(--purple);
+  }
+  .tip-purple h4 { color: var(--purple-dark); }
+
+  .tip-blue {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-left: 4px solid var(--blue);
+  }
+  .tip-blue h4 { color: #1d4ed8; }
+
+  .tip-green {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-left: 4px solid var(--green);
+  }
+  .tip-green h4 { color: #15803d; }
+
+  .tip-orange {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-left: 4px solid var(--orange);
+  }
+  .tip-orange h4 { color: #c2410c; }
+
+  /* ========== QUOTE BOX ========== */
+  .quote-box {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border-radius: 20px;
+    padding: 40px 45px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-box::before {
+    content: '\201C';
+    position: absolute;
+    top: 10px;
+    left: 25px;
+    font-size: 8rem;
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+  }
+
+  .quote-box p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+
+  .quote-box .quote-author {
+    color: var(--cyan);
+    font-style: normal;
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+    font-size: 1rem;
+  }
+
+  /* ========== LIMITATIONS ========== */
+  .limitation-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .limitation-card {
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid;
+  }
+
+  .limitation-card .lim-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .limitation-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .limitation-card p {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.5;
+  }
+
+  .limitation-card .alt-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .lim-1 { background: #fef2f2; border-color: #fecaca; }
+  .lim-1 h4 { color: #b91c1c; }
+  .lim-1 .alt-badge { background: var(--red); }
+
+  .lim-2 { background: #fffbeb; border-color: #fde68a; }
+  .lim-2 h4 { color: #92400e; }
+  .lim-2 .alt-badge { background: var(--orange); }
+
+  .lim-3 { background: #fdf4ff; border-color: #f0abfc; }
+  .lim-3 h4 { color: #86198f; }
+  .lim-3 .alt-badge { background: var(--pink); }
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    position: relative;
+    padding-left: 50px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--purple), var(--blue), var(--teal), var(--green));
+    border-radius: 3px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 20px 25px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 25px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--purple);
+  }
+
+  .tl-1::before { background: var(--purple); box-shadow: 0 0 0 2px var(--purple), 0 0 12px rgba(124,58,237,0.4); }
+  .tl-2::before { background: var(--blue); box-shadow: 0 0 0 2px var(--blue), 0 0 12px rgba(59,130,246,0.4); }
+  .tl-3::before { background: var(--cyan); box-shadow: 0 0 0 2px var(--cyan), 0 0 12px rgba(6,182,212,0.4); }
+  .tl-4::before { background: var(--teal); box-shadow: 0 0 0 2px var(--teal), 0 0 12px rgba(20,184,166,0.4); }
+  .tl-5::before { background: var(--green); box-shadow: 0 0 0 2px var(--green), 0 0 12px rgba(34,197,94,0.4); }
+  .tl-6::before { background: var(--pink); box-shadow: 0 0 0 2px var(--pink), 0 0 12px rgba(236,72,153,0.4); }
+
+  .timeline-item .tl-time {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .tl-1 .tl-time { color: var(--purple); }
+  .tl-2 .tl-time { color: var(--blue); }
+  .tl-3 .tl-time { color: var(--cyan); }
+  .tl-4 .tl-time { color: var(--teal); }
+  .tl-5 .tl-time { color: var(--green); }
+  .tl-6 .tl-time { color: var(--pink); }
+
+  .timeline-item h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--slate-900);
+    margin-bottom: 5px;
+  }
+
+  .timeline-item p {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    padding: 50px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer .footer-logo {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  .footer p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .footer .footer-author {
+    color: var(--cyan);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 15px;
+    display: block;
+  }
+
+  /* ========== DIVIDER ========== */
+  .divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--blue), var(--teal), var(--cyan), var(--pink));
+    border: none;
+  }
+
+  /* ========== PRINT STYLES ========== */
+  @media print {
+    body { background: white; }
+    .book { box-shadow: none; }
+    .cover { min-height: auto; padding: 80px 40px; page-break-after: always; }
+    .section { page-break-inside: avoid; }
+    .component-card:hover, .toc-item:hover { transform: none; box-shadow: none; }
+  }
+
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 2.5rem; }
+    .section { padding: 40px 25px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .limitation-cards { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="book">
+
+  <!-- ========== COVER PAGE ========== -->
+  <div class="cover">
+    <div class="cover-icon">&#x2728;</div>
+    <h1><span>Claude</span></h1>
+    <h1 style="font-size:2rem; margin-top:-10px;">Complete Guide to<br>Setup &amp; Features</h1>
+    <p class="subtitle">The essential AI tool for knowledge workers in 2026</p>
+    <div class="author-badge">
+      <span class="dot"></span>
+      Dr Farooq
+    </div>
+    <p class="date">February 2026</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ========== TABLE OF CONTENTS ========== -->
+  <div class="toc">
+    <div class="section-header">
+      <div class="section-number">Navigate</div>
+      <h2 class="section-title">Table of Contents</h2>
+    </div>
+    <div class="toc-grid">
+      <a href="#overview" class="toc-item">
+        <span class="toc-num" style="background:var(--purple);">01</span>
+        Overview
+      </a>
+      <a href="#components" class="toc-item">
+        <span class="toc-num" style="background:var(--blue);">02</span>
+        Six Components
+      </a>
+      <a href="#setup" class="toc-item">
+        <span class="toc-num" style="background:var(--teal);">03</span>
+        Setup Instructions
+      </a>
+      <a href="#prompting" class="toc-item">
+        <span class="toc-num" style="background:var(--cyan);">04</span>
+        Prompting Strategy
+      </a>
+      <a href="#limitations" class="toc-item">
+        <span class="toc-num" style="background:var(--orange);">05</span>
+        Limitations
+      </a>
+      <a href="#timeline" class="toc-item">
+        <span class="toc-num" style="background:var(--green);">06</span>
+        First 30 Minutes
+      </a>
+      <a href="#philosophy" class="toc-item">
+        <span class="toc-num" style="background:var(--pink);">07</span>
+        Core Philosophy
+      </a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ========== OVERVIEW ========== -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-number">Chapter 01</div>
+      <h2 class="section-title">Overview</h2>
+      <p class="section-subtitle">Why Claude has become the go-to AI for professionals</p>
+    </div>
+    <div class="overview-box">
+      <p>
+        Claude is the <span class="highlight">essential AI tool</span> for knowledge workers in 2026. People have quietly switched from ChatGPT to Claude across <span class="highlight">creative and professional fields</span>. This guide walks you through everything you need to know to get started and make the most of its powerful capabilities.
+      </p>
+    </div>
+    <div class="tip-box tip-purple" style="margin-top:25px;">
+      <span class="tip-box-icon">&#128161;</span>
+      <div>
+        <h4>Pro Tip</h4>
+        <p>Claude isn't just another chatbot — it's a suite of six integrated tools designed to fit seamlessly into your daily workflow. Read on to discover each one.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== SIX COMPONENTS ========== -->
+  <section class="section section-alt" id="components">
+    <div class="section-header">
+      <div class="section-number">Chapter 02</div>
+      <h2 class="section-title">Claude's Six Components</h2>
+      <p class="section-subtitle">Six distinct tools working together as one powerful system</p>
+    </div>
+    <div class="cards-grid">
+
+      <div class="component-card card-1">
+        <span class="card-num">1</span>
+        <span class="card-icon">&#128187;</span>
+        <h3>Cowork</h3>
+        <p>Desktop application that accesses your local files directly. Your AI co-worker that lives right on your machine.</p>
+      </div>
+
+      <div class="component-card card-2">
+        <span class="card-num">2</span>
+        <span class="card-icon">&#129504;</span>
+        <h3>Model</h3>
+        <p>Opus 4.6 with Extended Thinking capability. The most powerful reasoning engine for complex tasks.</p>
+      </div>
+
+      <div class="component-card card-3">
+        <span class="card-num">3</span>
+        <span class="card-icon">&#128200;</span>
+        <h3>Excel</h3>
+        <p>AI integration within spreadsheets. Transforms how you work with data, formulas, and analysis.</p>
+      </div>
+
+      <div class="component-card card-4">
+        <span class="card-num">4</span>
+        <span class="card-icon">&#128268;</span>
+        <h3>Plugins</h3>
+        <p>Pre-built skill packs for specialized functions. Extend Claude's abilities for your specific domain.</p>
+      </div>
+
+      <div class="component-card card-5">
+        <span class="card-num">5</span>
+        <span class="card-icon">&#127912;</span>
+        <h3>Artifacts</h3>
+        <p>Interactive outputs within the interface. Create documents, code, and visualizations in real-time.</p>
+      </div>
+
+      <div class="component-card card-6">
+        <span class="card-num">6</span>
+        <span class="card-icon">&#128194;</span>
+        <h3>Projects</h3>
+        <p>Persistent context folders with file memory. Keep your work organized and Claude aware of your history.</p>
+      </div>
+
+    </div>
+
+    <div class="tip-box tip-blue" style="margin-top:30px;">
+      <span class="tip-box-icon">&#128640;</span>
+      <div>
+        <h4>Getting the Most Out of Components</h4>
+        <p>Each component can be used independently, but they're most powerful when combined. Start with Cowork and Projects, then gradually explore Plugins and Artifacts as you grow more comfortable.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== SETUP INSTRUCTIONS ========== -->
+  <section class="section" id="setup">
+    <div class="section-header">
+      <div class="section-number">Chapter 03</div>
+      <h2 class="section-title">Setup Instructions</h2>
+      <p class="section-subtitle">Get up and running in minutes with this step-by-step guide</p>
+    </div>
+
+    <!-- Cowork Setup -->
+    <div class="setup-block">
+      <div class="setup-block-header">
+        <div class="setup-block-icon" style="background:linear-gradient(135deg, var(--purple), var(--purple-dark));">&#128187;</div>
+        <h3>Cowork Installation</h3>
+      </div>
+      <ul class="step-list">
+        <li>
+          <span class="step-num" style="background:var(--purple);">1</span>
+          <span class="step-text">Download the desktop app from <code>claude.com/download</code></span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--purple);">2</span>
+          <span class="step-text">Subscribe to the Pro plan — <strong>$20/month</strong> or <strong>$17/month</strong> billed annually</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--purple);">3</span>
+          <span class="step-text">Select the computer folders you want Claude to access</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--purple);">4</span>
+          <span class="step-text">Create <strong>markdown files</strong> containing your personal context for Claude to reference</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Model Setup -->
+    <div class="setup-block">
+      <div class="setup-block-header">
+        <div class="setup-block-icon" style="background:linear-gradient(135deg, var(--blue), #1d4ed8);">&#129504;</div>
+        <h3>Model Selection</h3>
+      </div>
+      <ul class="step-list">
+        <li>
+          <span class="step-num" style="background:var(--blue);">1</span>
+          <span class="step-text">Select <strong>Opus 4.6</strong> with <strong>Extended Thinking</strong> enabled for maximum capability</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--blue);">2</span>
+          <span class="step-text">Integrate <strong>Connectors</strong> — Slack, Google Drive, Notion, and Figma</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--blue);">3</span>
+          <span class="step-text">Access connector settings through the <strong>Settings</strong> menu</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Excel Setup -->
+    <div class="setup-block">
+      <div class="setup-block-header">
+        <div class="setup-block-icon" style="background:linear-gradient(135deg, var(--green), #15803d);">&#128200;</div>
+        <h3>Excel Integration</h3>
+      </div>
+      <ul class="step-list">
+        <li>
+          <span class="step-num" style="background:var(--green);">1</span>
+          <span class="step-text">Insert the add-in via <strong>Microsoft Excel</strong> menus</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--green);">2</span>
+          <span class="step-text">Requires a paid Claude subscription to activate</span>
+        </li>
+        <li>
+          <span class="step-num" style="background:var(--green);">3</span>
+          <span class="step-text">Claude <strong>highlights all formula changes</strong> before execution for safety and transparency</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tip-box tip-green">
+      <span class="tip-box-icon">&#9989;</span>
+      <div>
+        <h4>Safety First</h4>
+        <p>The Excel integration is designed with transparency in mind — it always shows you exactly what formula changes it will make before applying them. You stay in control.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== PROMPTING STRATEGY ========== -->
+  <section class="section section-alt" id="prompting">
+    <div class="section-header">
+      <div class="section-number">Chapter 04</div>
+      <h2 class="section-title">Key Prompting Strategy</h2>
+      <p class="section-subtitle">The paradigm shift that makes Claude truly powerful</p>
+    </div>
+
+    <div class="quote-box">
+      <p>Shift from writing longer prompts to <strong>uploading reference materials as markdown files</strong>. Let Claude access context automatically rather than through detailed instructions. Less typing, more context.</p>
+      <span class="quote-author">— Dr Farooq</span>
+    </div>
+
+    <div class="tip-box tip-purple" style="margin-top:30px;">
+      <span class="tip-box-icon">&#128218;</span>
+      <div>
+        <h4>The Markdown Method</h4>
+        <p>Instead of crafting the perfect prompt, prepare markdown files with your background information, preferences, project details, and goals. Upload them to Projects or place them in Cowork-accessible folders. Claude will draw from this context automatically, giving you better results with simpler prompts.</p>
+      </div>
+    </div>
+
+    <div class="tip-box tip-orange" style="margin-top:15px;">
+      <span class="tip-box-icon">&#9888;&#65039;</span>
+      <div>
+        <h4>Common Mistake</h4>
+        <p>Don't try to cram everything into a single prompt. The old approach of writing elaborate instructions is outdated. Trust the system — give Claude rich context files and keep your actual prompts short and focused.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== LIMITATIONS ========== -->
+  <section class="section" id="limitations">
+    <div class="section-header">
+      <div class="section-number">Chapter 05</div>
+      <h2 class="section-title">Acknowledged Limitations</h2>
+      <p class="section-subtitle">Where Claude shines — and where other tools fill the gap</p>
+    </div>
+
+    <div class="limitation-cards">
+      <div class="limitation-card lim-1">
+        <span class="lim-icon">&#128247;</span>
+        <h4>No Image Generation</h4>
+        <p>Claude cannot generate images from text descriptions.</p>
+        <span class="alt-badge">Use Gemini</span>
+      </div>
+
+      <div class="limitation-card lim-2">
+        <span class="lim-icon">&#127760;</span>
+        <h4>Limited Web Search</h4>
+        <p>Real-time web search capabilities are limited compared to alternatives.</p>
+        <span class="alt-badge">Use Grok</span>
+      </div>
+
+      <div class="limitation-card lim-3">
+        <span class="lim-icon">&#127909;</span>
+        <h4>No Video Creation</h4>
+        <p>Not optimized for video generation or editing workflows.</p>
+        <span class="alt-badge">Use Specialized Tools</span>
+      </div>
+    </div>
+
+    <div class="tip-box tip-blue" style="margin-top:30px;">
+      <span class="tip-box-icon">&#128173;</span>
+      <div>
+        <h4>The Right Tool for the Job</h4>
+        <p>No single AI does everything best. Use Claude for reasoning, writing, coding, and analysis. Pair it with Gemini for images and Grok for real-time search. Build your AI toolkit — don't rely on just one.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== FIRST 30 MINUTES ========== -->
+  <section class="section section-alt" id="timeline">
+    <div class="section-header">
+      <div class="section-number">Chapter 06</div>
+      <h2 class="section-title">Your First 30 Minutes</h2>
+      <p class="section-subtitle">A structured onboarding sequence to get you productive fast</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item tl-1">
+        <div class="tl-time">Step 1 &mdash; Minutes 0-5</div>
+        <h4>Install the Desktop App</h4>
+        <p>Download and install Cowork from claude.com/download. Sign in with your Pro account.</p>
+      </div>
+
+      <div class="timeline-item tl-2">
+        <div class="tl-time">Step 2 &mdash; Minutes 5-10</div>
+        <h4>Create Personal Context Files</h4>
+        <p>Write markdown files describing your role, preferences, current projects, and goals.</p>
+      </div>
+
+      <div class="timeline-item tl-3">
+        <div class="tl-time">Step 3 &mdash; Minutes 10-15</div>
+        <h4>Begin Your First Cowork Conversation</h4>
+        <p>Start chatting with Claude in the desktop app. Let it access your context files and folders.</p>
+      </div>
+
+      <div class="timeline-item tl-4">
+        <div class="tl-time">Step 4 &mdash; Minutes 15-20</div>
+        <h4>Explore Plugins</h4>
+        <p>Browse the available skill packs and activate the ones relevant to your field.</p>
+      </div>
+
+      <div class="timeline-item tl-5">
+        <div class="tl-time">Step 5 &mdash; Minutes 20-25</div>
+        <h4>Test Artifacts</h4>
+        <p>Ask Claude to create an interactive artifact — a document, chart, or code snippet.</p>
+      </div>
+
+      <div class="timeline-item tl-6">
+        <div class="tl-time">Step 6 &mdash; Minutes 25-30</div>
+        <h4>Integrate Excel</h4>
+        <p>Install the Excel add-in and try a simple formula or data analysis task.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ========== CORE PHILOSOPHY ========== -->
+  <section class="section" id="philosophy">
+    <div class="section-header">
+      <div class="section-number">Chapter 07</div>
+      <h2 class="section-title">Core Philosophy</h2>
+      <p class="section-subtitle">The guiding principle behind this guide</p>
+    </div>
+
+    <div class="quote-box">
+      <p>I only recommend tools I actively use in professional settings. This guide is built on <strong>practical, tested AI workflows</strong> — not theoretical capabilities or hype. Every feature described here has been validated through real-world use.</p>
+      <span class="quote-author">— Dr Farooq</span>
+    </div>
+
+    <div class="tip-box tip-green" style="margin-top:25px;">
+      <span class="tip-box-icon">&#127775;</span>
+      <div>
+        <h4>Start Small, Go Far</h4>
+        <p>You don't need to master all six components on day one. Begin with Cowork and the core model, build your context files, and expand from there. The best AI workflow is the one you actually use every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <div class="footer">
+    <div class="footer-logo">&#10024;</div>
+    <p>A comprehensive guide to getting started with Claude — the AI tool that's quietly transforming how knowledge workers operate.</p>
+    <span class="footer-author">Written by Dr Farooq &bull; February 2026</span>
+    <p style="margin-top:20px; font-size:0.75rem; opacity:0.4;">How to AI Publication</p>
+  </div>
+
+</div>
+
+</body>
+</html>
